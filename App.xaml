@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:MyAutoPark.Converters"
+             x:Class="MyAutoPark.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <converters:InvertedBooleanConverter x:Key="InvertedBooleanConverter" />
+            <converters:IntToBoolConverter x:Key="IntToBoolConverter" />
+            <converters:ViewModeToTextConverter x:Key="ViewModeToTextConverter" />
+            <converters:NullToBoolConverter x:Key="NullToBoolConverter" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyAutoPark.Views.BrandsPage"
+             Title="Марки">
+
+    <Grid RowDefinitions="*,Auto">
+        <CollectionView ItemsSource="{Binding Brands}" SelectedItem="{Binding SelectedBrand}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="15" ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding Name}" FontSize="18" VerticalOptions="Center"/>
+                        <Label Grid.Column="1" Text="{Binding Country}" FontAttributes="Italic" TextColor="Gray"/>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditCommand}"
+                                                  CommandParameter="{Binding}" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <StackLayout Grid.Row="1" Padding="20" Spacing="10" IsVisible="{Binding IsEditing, Converter={StaticResource InvertedBooleanConverter}}">
+            <Button Text="Добавить марку" Command="{Binding AddCommand}" />
+            <Button Text="Удалить выбранную" Command="{Binding DeleteCommand}" 
+                    IsEnabled="{Binding SelectedBrand, Converter={StaticResource NullToBoolConverter}}"/>
+        </StackLayout>
+
+        <StackLayout Grid.Row="1" Padding="20" Spacing="15" IsVisible="{Binding IsEditing}">
+            <Entry Placeholder="Название марки" Text="{Binding EditName}" />
+            <Entry Placeholder="Страна" Text="{Binding EditCountry}" />
+            <StackLayout Orientation="Horizontal" HorizontalOptions="CenterAndExpand" Spacing="20">
+                <Button Text="Сохранить" Command="{Binding SaveCommand}" />
+                <Button Text="Отмена" Command="{Binding CancelCommand}" />
+            </StackLayout>
+        </StackLayout>
+    </Grid>
+</ContentPage>
